@@ -262,6 +262,7 @@ the real playback rate is `samplerate * 1000` Hz.
 ADPCM. All data is **mono, unsigned 8-bit** at the decoded rate.
 
 - **Raw** (`flags = 0`): `len` unsigned 8-bit samples, straight from `data`.
+
 - **Packed** (`flags = 1`): Sound Blaster command `0x75` (4-bit ADPCM *with*
   reference). `data[0]` is the initial 8-bit reference; each following byte
   holds two 4-bit deltas (high nibble first). `len` counts packed bytes, so the
