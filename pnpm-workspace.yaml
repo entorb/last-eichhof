@@ -6,6 +6,7 @@ allowBuilds:
 overrides:
   glob@>=9.0.0 <=14.0.1: ^14.0.2
   i18next-http-backend@<4.0.2: ^4.0.2
+  i18next@<26.3.4: ^26.3.4
   minimatch@<11.0.1: ^11.0.1
 auditConfig:
   # TODO: remove after 07.11.26
