@@ -1,4 +1,5 @@
 import type { Game as PhaserGame } from "phaser"
+import { statsFlush } from "./game/data/stats.ts"
 import StartGame from "./game/main.ts"
 import { captureInstallPrompt } from "./game/pwa.ts"
 
@@ -20,6 +21,7 @@ function fitViewport(game: PhaserGame): void {
 
 document.addEventListener("DOMContentLoaded", () => {
   captureInstallPrompt()
+  void statsFlush()
   const game = StartGame("game-container")
   fitViewport(game)
   // Dev-only handle for browser debugging (Playwright `page.evaluate`).

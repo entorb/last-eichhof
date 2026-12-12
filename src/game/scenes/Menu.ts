@@ -3,7 +3,7 @@ import { UI_ICONS } from "../art/uiIcons.ts"
 import { getMusic, getSamples, getSfx } from "../audio/index.ts"
 import { at } from "../data/lookup.ts"
 import { PLAY } from "../data/playfield.ts"
-import { readGlobalGames, reportGameStart } from "../data/stats.ts"
+import { statsRead, statsWrite } from "../data/stats.ts"
 import {
   clampScroll,
   DIFFICULTY,
@@ -311,7 +311,7 @@ export class Menu extends Scene {
         {
           label: () => "START GAME",
           activate: () => {
-            reportGameStart()
+            void statsWrite("eichhof")
             Flow.startNewGame(this.scene)
           },
           icon: UI_ICONS.play,
@@ -754,9 +754,9 @@ export class Menu extends Scene {
 
   private loadGlobalGames() {
     const request = ++this.statsRequest
-    void readGlobalGames().then((count) => {
-      if (count === null || request !== this.statsRequest) return
-      this.globalGames = count
+    void statsRead("eichhof").then((stats) => {
+      if (stats === null || request !== this.statsRequest) return
+      this.globalGames = stats.accesscounts
       if (this.statsText?.active) this.statsText.setText(this.globalGamesLabel())
     })
   }
