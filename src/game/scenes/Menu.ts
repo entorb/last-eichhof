@@ -20,8 +20,15 @@ import * as Flow from "../flow.ts"
 import { resolveTouchControls } from "../input/controls.ts"
 import { toggleFullscreen } from "../input/fullscreen.ts"
 import { TouchPad } from "../input/touchpad.ts"
-import { hasInstallPrompt, promptInstall } from "../pwa.ts"
+import { hasInstallPrompt, installPlatform, promptInstall } from "../pwa.ts"
 import type { Game } from "./Game.ts"
+
+const INSTALL_HINTS = {
+  android: 'Chrome menu (3 dots) → "Add to Home screen"',
+  ios: 'Safari share icon → "Add to Home Screen"',
+  mac: 'Safari → File → "Add to Dock"',
+  desktop: "Chrome or Edge → install icon in address bar",
+} as const
 
 type Mode = "menu" | "options" | "scores" | "pause" | "install"
 
@@ -369,10 +376,7 @@ export class Menu extends Scene {
       this.addStatic(PLAY.cx, 205, "INSTALL AS APP", 34, WHITE).setOrigin(0.5)
       this.addDivider(PLAY.cx, 240, 360)
       this.addStatic(PLAY.cx, 300, "Install this game on your device:", 22, DIM).setOrigin(0.5)
-      this.addStatic(PLAY.cx, 366, "Android:", 22, GOLD).setOrigin(0.5)
-      this.addStatic(PLAY.cx, 402, 'Menu (3 dots) → "Add to Home screen"', 22, WHITE).setOrigin(0.5)
-      this.addStatic(PLAY.cx, 466, "iPhone:", 22, GOLD).setOrigin(0.5)
-      this.addStatic(PLAY.cx, 502, 'Share icon → "Add to Home Screen"', 22, WHITE).setOrigin(0.5)
+      this.addStatic(PLAY.cx, 400, INSTALL_HINTS[installPlatform()], 22, WHITE).setOrigin(0.5)
       this.addItems(
         [
           {
