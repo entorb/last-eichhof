@@ -1,20 +1,32 @@
 ---
 minimumReleaseAge: 10080  # 7 days (in minutes)
+
 allowBuilds:
   esbuild: true
   ffmpeg-static: true
+
 overrides:
-  glob@>=9.0.0 <=14.0.1: ^14.0.2
+  '@isaacs/nonrecursive-glob-match@>=1.0.1 <=1.1.10': ^1.1.11
+  glob@<15.0.14: ^15.0.14
   i18next-http-backend@<4.0.2: ^4.0.2
   i18next@<26.3.4: ^26.3.4
-  minimatch@<11.0.1: ^11.0.1
+  js-yaml@>=4.0.0 <4.3.3: ^4.3.3
+  minimatch@<11.0.25: ^11.0.25
+
 auditConfig:
   # TODO: remove after 07.11.26
   ignoreGhsas:
     - GHSA-gcqx-w48m-w2h4  # deepmerge via workbox-build (build-time only), no patch exists
+
 minimumReleaseAgeExclude:
-  # TODO remove after 07.11.2026
-  - minimatch@11.0.1
-  - glob@14.0.2
-  - '@isaacs/nonrecursive-glob-match@1.0.1'
+  # TODO remove after 08.01.2027
+  - '@isaacs/nonrecursive-glob-match@1.0.1 || 1.1.13'
+  - glob@14.0.2 || 15.0.14
+  - minimatch@11.0.1 || 11.0.25 || 11.0.26
   - path-scurry@3.0.0
+
+permissions:
+  phaser:
+    skills: false
+  phaser4-rex-plugins:
+    skills: false
